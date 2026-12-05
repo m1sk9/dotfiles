@@ -14,19 +14,12 @@
 	ignorecase = false
 	editor = hx
 	quotepath = false
-[color]
-	ui = true
-	diff = auto
-	status = auto
-	branch = auto
 [commit]
 	gpgsign = true
 [tag]
 	gpgsign = true
 [rerere]
 	enabled = true
-[gpg]
-	program = gpg
 [rebase]
 	updateRefs = true
 [fetch]
