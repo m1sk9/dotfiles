@@ -7,7 +7,9 @@ if not contains /opt/homebrew/share/info $INFOPATH
     set -gx INFOPATH /opt/homebrew/share/info $INFOPATH
 end
 
-fish_add_path --global $HOME/.local/bin $HOME/.cargo/bin
+# Why --move --path: a universal fish_user_paths may already list these behind Homebrew,
+# and then a plain fish_add_path is a no-op. rustup must win over a brew-installed rust.
+fish_add_path --global --move --path $HOME/.local/bin $HOME/.cargo/bin
 
 set -gx EDITOR /opt/homebrew/bin/hx
 set -gx LANG en_US.UTF-8

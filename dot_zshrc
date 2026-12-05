@@ -1,4 +1,5 @@
 # Why not fish only: Claude Code runs its Bash tool in zsh (CLAUDE_CODE_SHELL accepts
 # only bash or zsh), so a Claude Code started outside fish gets its PATH from here.
 # Keep in step with fish's conf.d/00-env.fish.
-export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
+# Same order as fish: ~/.cargo/bin must precede Homebrew so rustup wins over a brew-installed rust.
+export PATH="$HOME/.local/bin:$HOME/.cargo/bin:/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
