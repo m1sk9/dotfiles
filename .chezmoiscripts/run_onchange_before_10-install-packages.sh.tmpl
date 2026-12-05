@@ -6,7 +6,7 @@
 # dot_Brewfile sha256: {{ include "dot_Brewfile" | sha256sum }}
 #
 # Why not --zap / cleanup here: uninstalling is destructive, so it stays in
-# homebrew.fish where it runs only on request. --no-upgrade keeps apply quick.
+# brew-sync.fish where it runs only on request. --no-upgrade keeps apply quick.
 set -eu
 
 if [ ! -x /opt/homebrew/bin/brew ]; then

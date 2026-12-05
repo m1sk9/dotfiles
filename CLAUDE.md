@@ -20,7 +20,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - `dot_foo` → `~/.foo`（`dot_config/` → `~/.config/`）
 - `private_foo` → 権限 `0600` で展開（`private_dot_claude/` → `~/.claude/`）
-- `executable_foo` → 実行ビットを付与して展開（`executable_homebrew.fish`）
+- `executable_foo` → 実行ビットを付与して展開（`dot_local/bin/executable_brew-sync.fish`）
 - `encrypted_foo.age` → age で復号して展開（`dot_awseal/encrypted_config.json.age`）
 - `*.tmpl` → Go テンプレートとして評価してから展開
 - `run_once_*` → `chezmoi apply` 時に一度だけ実行されるスクリプト
@@ -71,7 +71,7 @@ README の手順（`get.chezmoi.io` で `init` → Proton Pass の age 鍵をコ
 
 ## パッケージ管理
 
-`dot_Brewfile`（→ `~/.Brewfile`）が唯一の Homebrew マニフェスト．パッケージの追加・削除はここを編集し，`chezmoi apply` で反映する（`run_onchange_before_10-install-packages.sh.tmpl` が Brewfile のハッシュを埋め込んでいるので，Brewfile を変えた次の apply で `brew bundle --no-upgrade` が走る）．削除と upgrade は apply では行わず `homebrew.fish` が担う．`brew bundle cleanup` が確認プロンプトの後にマニフェスト外のものを削除する（cask は `--zap` なしの `uninstall`）ため，手動 `brew install` したものは Brewfile に追記しないと消える．App Store のアプリも `mas "<名前>", id: <ID>` で同じ Brewfile に載せる（ID は `mdls -raw -name kMDItemAppStoreAdamID <app>` で取れる）．
+`dot_Brewfile`（→ `~/.Brewfile`）が唯一の Homebrew マニフェスト．パッケージの追加・削除はここを編集し，`chezmoi apply` で反映する（`run_onchange_before_10-install-packages.sh.tmpl` が Brewfile のハッシュを埋め込んでいるので，Brewfile を変えた次の apply で `brew bundle --no-upgrade` が走る）．削除と upgrade は apply では行わず `~/.local/bin/brew-sync.fish` が担う．`brew bundle cleanup` が確認プロンプトの後にマニフェスト外のものを削除する（cask は `--zap` なしの `uninstall`）ため，手動 `brew install` したものは Brewfile に追記しないと消える．App Store のアプリも `mas "<名前>", id: <ID>` で同じ Brewfile に載せる（ID は `mdls -raw -name kMDItemAppStoreAdamID <app>` で取れる）．
 
 ## Claude Code 設定（private_dot_claude/）
 
