@@ -7,6 +7,9 @@
 -- 判定しない．plugins.list の中身をここに埋め込むことで，list が変わったら
 -- このスクリプトも変わったことになり，chezmoi apply のたびに sync が走る．
 -- plugins.list sha256: {{ include "dot_config/herdr/plugins/config/herdr-lazy/plugins.list" | sha256sum }}
+--
+-- Why after_: without it the script runs in ASCII order with the files, and
+-- .chezmoiscripts/ sorts before .config/, so it would read the old plugins.list.
 
 -- Why not require: run_ スクリプトは一時ディレクトリにコピーされて実行されるので，
 -- statusline の json.lua をパスで読めない．テンプレートで埋め込んで source を 1 つに保つ
