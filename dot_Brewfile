@@ -1,6 +1,5 @@
 tap "m1sk9/tap", trusted: true
 tap "modem-dev/tap", trusted: true
-tap "s6n-jp/tap", trusted: true
 tap "lzhgus/tap", trusted: true
 
 brew "age"
@@ -41,7 +40,6 @@ brew "helix"
 brew "pinentry-mac"
 brew "proton-pass-cli"
 brew "ripgrep"
-brew "s6n-jp/tap/ghr"
 brew "zoxide"
 brew "rclone"
 
