@@ -1,0 +1,5 @@
+# Why not per project: this is a personal default against freshly published (possibly
+# compromised) crates. Project .cargo/config.toml overrides it where needed; Renovate
+# runs elsewhere and never reads this file.
+[registry]
+global-min-publish-age = "7 days"
