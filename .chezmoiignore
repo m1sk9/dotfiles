@@ -1,10 +1,6 @@
 LICENSE
-.chezmoiignore
 README.md
 CLAUDE.md
-.zed
-.luarc.json
-.github
 key.txt
 # Why not deploy: eval cases for skill development only.
 .claude/skills/*/evals
