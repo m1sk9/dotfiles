@@ -163,7 +163,7 @@ The subagent then annotates through the live session (below). Launching before t
 When a subagent has applied edits and wants the user to review them before commit:
 
 1. `hunk session list` — if no live session for this repo, **skip the audit silently** (do not block the flow, do not launch — that is the skill layer's job).
-2. `hunk session reload --repo . -- diff` to load the working-tree changes (for post-rebase branch review use `-- diff origin/main...HEAD`).
+2. `hunk session reload --repo . -- diff` to load the working-tree changes (for post-rebase branch review use `-- diff origin/<base>...HEAD`).
 3. Push **one** `comment apply --stdin` batch mapping each change to its reason (`適用: …` / `スキップ: …` / `解消: …` etc.):
 
 ```bash

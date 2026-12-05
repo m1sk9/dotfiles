@@ -1,6 +1,6 @@
 ---
 name: fix-pr-conflict
-description: PR のブランチを origin/main に rebase し，発生したコンフリクトを解消する（fix-pr の conflict フェーズ）
+description: PR のブランチを base ブランチに rebase し，発生したコンフリクトを解消する（fix-pr の conflict フェーズ）
 model: opus
 tools:
   - Bash(git *)
@@ -14,7 +14,12 @@ tools:
 
 # ゴール
 
-現在のブランチを `origin/main` に rebase し、コンフリクトを解消する。
+現在のブランチを PR の base ブランチに rebase し、コンフリクトを解消する。
+
+# 手順
+
+1. `gh stack view --json` の終了コードを確認する。0（ブランチが gh stack に属している）なら rebase せずに中断し、`gh-stack` スキルでの sync / rebase が必要である旨を報告する。2（スタック外）や `gh stack` 拡張が無い場合は次へ進む。
+2. `gh pr view --json baseRefName --jq .baseRefName` で base ブランチを取得し、`git fetch origin` の後 `origin/<base>` に rebase する。
 
 # 制約
 
@@ -25,7 +30,7 @@ tools:
 
 # Hunk 監査（任意）
 
-rebase 完了後は作業ツリーがクリーンなので、Hunk セッションが live な場合（スキル層が起動する）は `hunk session reload --repo . -- diff origin/main...HEAD` でブランチ差分を読み込み、**コンフリクトを解消した hunk** に「解消: <方針の要約>」を注記する。`hunk-review` スキルの「Audit annotations from a fix agent」参照。プッシュしない方針は不変で、これは表示のみ。**session が無ければ丸ごとスキップ**（起動はしない）。
+rebase 完了後は作業ツリーがクリーンなので、Hunk セッションが live な場合（スキル層が起動する）は `hunk session reload --repo . -- diff origin/<base>...HEAD` でブランチ差分を読み込み、**コンフリクトを解消した hunk** に「解消: <方針の要約>」を注記する。`hunk-review` スキルの「Audit annotations from a fix agent」参照。プッシュしない方針は不変で、これは表示のみ。**session が無ければ丸ごとスキップ**（起動はしない）。
 
 # 終了条件
 
