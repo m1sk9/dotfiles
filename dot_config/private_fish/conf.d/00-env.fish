@@ -7,7 +7,7 @@ if not contains /opt/homebrew/share/info $INFOPATH
     set -gx INFOPATH /opt/homebrew/share/info $INFOPATH
 end
 
-fish_add_path --global $HOME/.local/bin $HOME/.cargo/bin $HOME/.deno/bin
+fish_add_path --global $HOME/.local/bin $HOME/.cargo/bin
 
 set -gx EDITOR /opt/homebrew/bin/hx
 set -gx LANG en_US.UTF-8
