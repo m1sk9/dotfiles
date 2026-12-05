@@ -13,3 +13,16 @@ node = "lts"
 auto_install = false
 exec_auto_install = false
 not_found_auto_install = false
+
+# Why not node 同梱の npm / npx / corepack を残す: node は bunx の shebang 解決のためだけに置いている．
+# 同梱のパッケージマネージャーが PATH にあると，意図せず npm レジストリからの取得と
+# install script の実行が起こりうる．
+# Why not tool 単位の postinstall: global の [tools] に付けた postinstall は，プロジェクトの mise.toml が
+# 別バージョンの node を入れたときに効く保証がない．install のたびに走る hook で，導入済みの node すべてから消す．
+[hooks]
+postinstall = '''
+for d in "${MISE_DATA_DIR:-$HOME/.local/share/mise}"/installs/node/*; do
+  [ -L "$d" ] && continue
+  rm -rf "$d/bin/npm" "$d/bin/npx" "$d/bin/corepack" "$d/lib/node_modules/npm" "$d/lib/node_modules/corepack"
+done
+'''
