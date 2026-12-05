@@ -29,7 +29,7 @@ brew "gnupg"
 brew "lazygit"
 brew "llama.cpp"
 brew "lua-language-server"
-# Why not neovim の依存に任せる: macOS 設定スクリプトと Claude Code のステータスラインの実行に使う
+# macOS 設定スクリプト・herdr-lazy の同期・Claude Code のステータスラインの実行に使う
 brew "luajit"
 brew "mas"
 brew "mole"
