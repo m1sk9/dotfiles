@@ -39,6 +39,7 @@ Edit/Write でソースファイルを変更したら，`chezmoi diff` で差分
 ## 暗号化
 
 - 暗号化方式は **age**．`encrypted_*.age` ファイルは復号鍵 `~/.config/chezmoi/key.txt` が無いと扱えない．復号鍵そのものはパスフレーズで暗号化した `.chezmoi-key.age` として Proton Pass に保管し（公開リポジトリなのでコミットしない．`.gitignore` 済み），新しいマシンでは手でソースディレクトリに置く．鍵が無いマシンでは `run_onchange_before_00-decrypt-age-key.sh.tmpl` が apply の最初に復号する（パスフレーズ入力を求められる）．
+- 鍵は耐量子のハイブリッド鍵（`age1pq1...`，2026-12-06 移行）．chezmoi 内蔵の age はこの鍵で復号できるが暗号化はできない（`malformed recipient`）ため，`chezmoi encrypt` / `chezmoi add --encrypt` には Homebrew の age（≥ 1.4）が必要．
 - `dot_awseal/encrypted_config.json.age` は [awseal](https://github.com/s6n-jp) の設定．**復号後の平文を誤って平文ファイルとしてコミットしないこと．**
 - `$HOME` に平文を落としたくない秘密は `encrypted_*` ではなく，ドット始まりのソースファイル（例: `.obsidian-token.age`）に置き，テンプレート内で ``{{ joinPath .chezmoi.sourceDir `<file>` | include | decrypt }}`` として使う．ドット始まりは chezmoi が展開対象から外すため，復号値はレンダリング結果にしか現れない．
 
