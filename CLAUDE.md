@@ -72,7 +72,7 @@ README の手順（`get.chezmoi.io` で `init` → Proton Pass の age 鍵をコ
 
 ## パッケージ管理
 
-`dot_Brewfile`（→ `~/.Brewfile`）が唯一の Homebrew マニフェスト．パッケージの追加・削除はここを編集し，`chezmoi apply` で反映する（`run_onchange_before_10-install-packages.sh.tmpl` が Brewfile のハッシュを埋め込んでいるので，Brewfile を変えた次の apply で `brew bundle --no-upgrade` が走る）．upgrade は apply では行わず `~/.local/bin/brew-sync.fish` が担う．Brewfile に書かずに入れたものもあるため，`brew-sync.fish` の `brew bundle cleanup` はマニフェスト外の formula / cask / tap を一覧表示するだけで削除しない（stdin を `/dev/null` にして確認プロンプトを出さない）．不要なものは一覧を見て手で `brew uninstall` する．App Store のアプリも `mas "<名前>", id: <ID>` で同じ Brewfile に載せる（ID は `mdls -raw -name kMDItemAppStoreAdamID <app>` で取れる）．
+`dot_Brewfile`（→ `~/.Brewfile`）が唯一の Homebrew マニフェスト．パッケージの追加・削除はここを編集し，`chezmoi apply` で反映する（`run_onchange_before_10-install-packages.sh.tmpl` が Brewfile のハッシュを埋め込んでいるので，Brewfile を変えた次の apply で `brew bundle --no-upgrade` が走る）．upgrade は apply では行わず `~/.local/bin/brew-sync.fish` が担う．Brewfile に書かずに入れたものもあるため，`brew-sync.fish` の `brew bundle cleanup` はマニフェスト外の formula / cask / tap を一覧表示するだけで削除しない（stdin を `/dev/null` にして確認プロンプトを出さない）．消すときは `brew-sync.fish --cleanup` で実行すると，一覧を見たうえで y/n の確認後にアンインストールする（cargo・uv・App Store は対象外）．App Store のアプリも `mas "<名前>", id: <ID>` で同じ Brewfile に載せる（ID は `mdls -raw -name kMDItemAppStoreAdamID <app>` で取れる）．
 
 ## Claude Code 設定（private_dot_claude/）
 
