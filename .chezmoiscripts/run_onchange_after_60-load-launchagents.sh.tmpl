@@ -2,12 +2,13 @@
 # Why not `launchctl kickstart -k`: it restarts the job but does not re-read a changed plist.
 # caffeinate plist sha256: {{ include "private_Library/LaunchAgents/dev.m1sk9.caffeinate.plist" | sha256sum }}
 # brew-autoupdate plist sha256: {{ include "private_Library/LaunchAgents/dev.m1sk9.brew-autoupdate.plist.tmpl" | sha256sum }}
+# llama-server plist sha256: {{ include "private_Library/LaunchAgents/dev.m1sk9.llama-server.plist.tmpl" | sha256sum }}
 set -eu
 
 [ "$(uname -s)" = Darwin ] || exit 0
 
 uid=$(id -u)
-for label in dev.m1sk9.caffeinate dev.m1sk9.brew-autoupdate; do
+for label in dev.m1sk9.caffeinate dev.m1sk9.brew-autoupdate dev.m1sk9.llama-server; do
   plist="$HOME/Library/LaunchAgents/$label.plist"
   launchctl bootout "gui/$uid/$label" 2>/dev/null || true
   # bootout is asynchronous; bootstrap can fail with EIO until the old job is gone.
