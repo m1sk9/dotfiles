@@ -5,4 +5,8 @@
 # so a manual sync and the weekly run cannot overlap.
 ~/.local/bin/brew-autoupdate.sh
 brew bundle --file ~/.Brewfile
-brew bundle cleanup --file ~/.Brewfile
+# Why not let cleanup uninstall: packages are sometimes installed without a Brewfile entry,
+# so this only lists what is outside the manifest. Without a TTY on stdin `brew bundle cleanup`
+# never prompts and never removes anything. --formula/--cask/--tap keeps cargo, uv and
+# App Store apps out of scope; they are managed outside Homebrew.
+brew bundle cleanup --formula --cask --tap --file ~/.Brewfile </dev/null
