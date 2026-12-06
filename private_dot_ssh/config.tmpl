@@ -8,3 +8,6 @@ Include {{ .chezmoi.homeDir }}/.config/colima/ssh_config
 # 末尾に置くのは ssh_config が最初に得た値を採用するため（個別ホストの指定を優先させる）．
 Host *
   IdentityAgent ~/.gnupg/S.gpg-agent.ssh
+  # Why not the default order: macOS's /usr/bin/ssh lists ecdh-sha2-nistp256
+  # first, so it wins even against servers offering post-quantum key exchange.
+  KexAlgorithms ^mlkem768x25519-sha256,sntrup761x25519-sha512
