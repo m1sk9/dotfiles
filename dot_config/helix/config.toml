@@ -10,7 +10,7 @@ color-modes = true
 lsp.enable = false
 
 [editor.soft-wrap]
-enable = false
+enable = true
 
 [editor.whitespace.render]
 tab = "all"
