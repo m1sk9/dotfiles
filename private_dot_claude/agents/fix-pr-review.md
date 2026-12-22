@@ -5,7 +5,6 @@ model: opus
 tools:
   - Bash(gh *)
   - Bash(git *)
-  - Bash(hunk session *)
   - Read
   - Edit
   - Write
@@ -58,25 +57,7 @@ PR に付いた**すべてのレビュー**（人間・GitHub Copilot・その�
 - 各指摘の妥当性を判断し、有効なものだけ Edit で適用する（スキップ判断は後述）。
 - 適用前に対象ファイルを Read し、周辺の既存スタイル・命名・慣習に合わせること。
 
-## 4. （任意）Hunk セッションがあればコミット前に対話監査する
-
-ローカルで **Hunk セッションが動いている場合のみ**、適用結果を inline コメントとして流し込み、ユーザーがコミット前に対話的に確認できるようにする。CLI の詳細仕様は `hunk-review` スキルを参照。
-
-- **セッションが無ければこのステップは丸ごとスキップし、ユーザーに起動を促さない**（自律フローを止めないため）。
-- `hunk diff` / `hunk show` を直接叩かず、必ず `hunk session *` で操作する。
-
-1. `hunk session list --json` で live セッションを確認する。無ければスキップして次へ。
-2. `hunk session reload --repo . -- diff` で作業ツリーの diff（＝今回の修正）を読み込む。
-3. 適用した各修正を **1 回の `comment apply` バッチ**で流し込む。コメントには「どのレビュー指摘に対応したか」を必ず明示する（レビュアー名と要旨）:
-
-       printf '%s\n' '{"comments":[{"filePath":"src/foo.ts","newLine":42,"summary":"適用: @reviewer の指摘（…）","rationale":"…"}]}' | hunk session comment apply --repo . --stdin
-
-4. スキップした指摘のうち、該当ファイルが diff に含まれるものは「スキップ: 理由」の注記も残してよい。
-5. `hunk session navigate --repo . --next-comment` で先頭の注記へ寄せ、ユーザーに Hunk 上で確認できる旨を伝える。
-
-このステップは**表示のみ**であり、コミット可否を機械的にブロックしない。ただしユーザーがコミット前の確認を明示的に望んでいる場合は、この監査の後に確認を取ってから次へ進むこと。
-
-## 5. コミットする
+## 4. コミットする
 
 - `git add` で修正ファイルをステージし、`git commit` でコミットする。
 - Conventional Commits 形式（例: `fix(parser): handle empty input`）を使う。
@@ -130,5 +111,4 @@ PR に付いた**すべてのレビュー**（人間・GitHub Copilot・その�
 - トリアージ件数（対象 / 適用 / スキップ / 解決済みで除外）
 - 適用した指摘の概要とコミット
 - スキップした指摘とその理由
-- Hunk 監査を行ったか（セッション有無 / 流し込んだコメント件数）
 - ユーザーの判断が必要な残件（あれば）

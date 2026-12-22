@@ -13,7 +13,6 @@ tools:
   - Bash(yarn *)
   - Bash(go *)
   - Bash(make *)
-  - Bash(hunk session *)
   - Read
   - Edit
   - Write
@@ -77,21 +76,6 @@ tools:
 - 修正前に対象ファイルを Read し、周辺の既存スタイル・命名・慣習に合わせること。
 - ワークフローファイルから特定した**CI と同じコマンド**（テスト・lint・ビルド）を可能な限りローカルで実行し、修正で通ることを確認する。ローカルで再現・検証できない場合（CI 固有の環境等）はその旨を報告に含める。
 
-## 5. （任意）Hunk セッションがあればコミット前に対話監査する
-
-Hunk セッションが live な場合（スキル層が起動する）は適用した修正を inline 注記して確認を促す。CLI の詳細仕様は `hunk-review` スキルの「Audit annotations from a fix agent」を参照。
-
-- **セッションが無ければこのステップは丸ごとスキップし、ユーザーに起動を促さない**（自律フローを止めないため）。
-- `hunk diff` / `hunk show` を直接叩かず、必ず `hunk session *` で操作する。
-
-1. `hunk session list --json` で live セッションを確認する。無ければスキップして次へ。
-2. `hunk session reload --repo . -- diff` で作業ツリーの diff（＝今回の修正）を読み込む。
-3. 適用した各修正を **1 回の `comment apply` バッチ**で流し込む。コメントには「どの CI チェックの失敗に対応したか」を必ず明示する:
-
-       printf '%s\n' '{"comments":[{"filePath":"src/foo.ts","newLine":42,"summary":"修正: test (ubuntu-latest) の失敗（…）","rationale":"…"}]}' | hunk session comment apply --repo . --stdin
-
-4. `hunk session navigate --repo . --next-comment` で先頭の注記へ寄せ、ユーザーに Hunk 上で確認できる旨を伝える。
-
 # 制約
 
 - 修正は Conventional Commits 形式（例: `fix(parser): handle empty input`）でコミットし、末尾に `Co-Authored-By: Claude <noreply@anthropic.com>` トレーラーを付与する。論理的に独立した修正はコミットを分ける。
@@ -120,5 +104,4 @@ Hunk セッションが live な場合（スキル層が起動する）は適用
 - 修正した失敗ごとの原因と修正内容の概要とコミット
 - ローカル検証の結果（実行したコマンドと結果、検証できなかったものはその理由）
 - 修正不可能と判断した失敗とその根拠（flaky なら再実行コマンドの提示）
-- Hunk 監査を行ったか（セッション有無 / 流し込んだコメント件数）
 - ユーザーの判断が必要な残件（あれば）
