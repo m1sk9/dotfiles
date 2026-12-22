@@ -227,7 +227,6 @@
   },
   "feedbackSurveyRate": 0,
   "spinnerTipsEnabled": true,
-  "advisorModel": "fable",
   "tui": "default",
   "showThinkingSummaries": true,
   "skipWorkflowUsageWarning": true,
