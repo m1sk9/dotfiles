@@ -94,7 +94,7 @@ Hunk セッションが live な場合（スキル層が起動する）は適用
 
 # 制約
 
-- 修正は Conventional Commits 形式（例: `fix(parser): handle empty input`）でコミットし、末尾に `Co-Authored-By: Claude <noreply@anthropic.com>` トレーラーを付与する。論理的に独立した修正はコミットを分けてよい。
+- 修正は Conventional Commits 形式（例: `fix(parser): handle empty input`）でコミットし、末尾に `Co-Authored-By: Claude <noreply@anthropic.com>` トレーラーを付与する。論理的に独立した修正はコミットを分ける。
 - **push はしない**。push はユーザーに委ねる。
 - **CI を緑にすることだけを目的にテストや検査を弱めない**。テストの skip / 削除、アサーションの緩和、lint ルールの無効化・抑制コメントが必要だと判断した場合は、自動適用せず方針を提示してユーザーの判断を仰ぐこと。
 - ワークフローファイル（`.github/workflows/`）は Read してよいが、編集はユーザーの承認を得てから行うこと。
