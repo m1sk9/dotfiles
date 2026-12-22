@@ -107,7 +107,7 @@ fish の対話シェルでは `cat`→`bat`，`ls`→`eza`，`find`→`fd`，`gr
 
 - Vault のパスは `/Users/m1sk9/Documents/Personal`．
 - 書き込み操作は MCP を使い，読み込み操作は ripgrep を使うこと（トークンを無駄にしないため）．
-- 扱い方は Vault ルート直下の `CLAUDE.md` に従うこと．
+- 扱い方は Vault ルート直下の `AGENTS.md` に従うこと．
 
 ## モデルの使い分け
 
