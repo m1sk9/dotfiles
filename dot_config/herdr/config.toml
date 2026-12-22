@@ -123,14 +123,6 @@ command = "/opt/homebrew/bin/zed $HERDR_ACTIVE_PANE_CWD"
 description = "open in zed"
 
 [[keys.command]]
-key = "prefix+ctrl+h"
-type = "popup"
-command = "/opt/homebrew/bin/hunk diff"
-description = "open hunk"
-width = "95%"
-height = "95%"
-
-[[keys.command]]
 key = "prefix+ctrl+l"
 type = "plugin_action"
 command = "herdr-lazy.manage"
