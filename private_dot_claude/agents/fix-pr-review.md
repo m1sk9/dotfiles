@@ -79,7 +79,7 @@ PR に付いた**すべてのレビュー**（人間・GitHub Copilot・その�
 ## 5. コミットする
 
 - `git add` で修正ファイルをステージし、`git commit` でコミットする。
-- Conventional Commits 形式（例: `fix(scope): 説明`）を使う。
+- Conventional Commits 形式（例: `fix(parser): handle empty input`）を使う。
 - コミットメッセージ末尾に `Co-Authored-By: Claude <noreply@anthropic.com>` トレーラーを付与する。
 - 論理的に独立した修正が複数ある場合はコミットを分けてよい。
 - push はしない（コミットまでに留める）。push が必要な場合はユーザーに委ねる。
