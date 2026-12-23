@@ -1,6 +1,6 @@
 # Why not `git worktree prune`: それはメタデータの整合性を取るだけで，
 # checkout 先ディレクトリ自体は消さない．ここでは worktree の置き場所に依存せず，
-# 各リポジトリの `git worktree list` から (herdr / Claude Code / 旧 .claude/worktrees
+# 各リポジトリの `git worktree list` から (Orca / Claude Code / 旧 .claude/worktrees
 # を問わず) メイン以外の全 worktree を走査し，upstream が削除済み
 # (= PR merge 後に remote branch が消えた) な checkout を実体ごと片付ける．
 # upstream を持たない (未 push の) ブランチは [gone] にならないので対象外．
@@ -10,17 +10,10 @@ function wt-prune --description "upstream 削除済みブランチの worktree c
         set dry_run 1
     end
 
-    set -l root ~/Repositories/claude.ai
-
-    if not test -d "$root"
-        echo "wt-prune: $root が存在しません"
-        return 1
-    end
-
     # worktree 側と通常 checkout 側の両方から main repo (git common dir) を集める．
     # 旧 .claude/worktrees しか残っていないリポジトリも拾うため．
     set -l repos
-    for dir in $root/*/*/ ~/Repositories/github.com/*/*/
+    for dir in ~/orca/workspaces/*/*/ ~/Repositories/github.com/*/*/
         set -l common (git -C "$dir" rev-parse --path-format=absolute --git-common-dir 2>/dev/null)
         and set -a repos $common
     end
