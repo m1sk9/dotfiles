@@ -1,0 +1,13 @@
+#!/bin/sh
+# Why not a plain file: Orca writes its status hooks into the deployed settings.json,
+# so a full overwrite would drop them on every apply. Their commands are long and owned
+# by Orca, so they are carried over from the live file instead of being tracked here.
+set -eu
+
+/usr/bin/jq -n --slurpfile base "{{ .chezmoi.sourceDir }}/.chezmoitemplates/claude-settings.json" '
+  def is_orca: any(.hooks[]?; (.command // "") | contains(".orca/agent-hooks/"));
+  ([inputs][0].hooks // {}) as $live
+  | reduce ($live | to_entries[]) as $event ($base[0];
+      ($event.value | map(select(is_orca))) as $orca
+      | if $orca == [] then . else .hooks[$event.key] += $orca end)
+'
