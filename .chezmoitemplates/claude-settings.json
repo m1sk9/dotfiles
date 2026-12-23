@@ -198,7 +198,8 @@
     "engineering@synced": false,
     "data@synced": false,
     "productivity@synced": false,
-    "pdf-viewer@synced": false
+    "pdf-viewer@synced": false,
+    "figma@synced": false
   },
   "extraKnownMarketplaces": {
     "mk": {
