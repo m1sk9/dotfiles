@@ -190,10 +190,6 @@
     "command": "luajit ~/.claude/statusline/statusline.lua"
   },
   "enabledPlugins": {
-    "frontend-design@claude-plugins-official": false,
-    "github@claude-plugins-official": false,
-    "jdtls-lsp@claude-plugins-official": false,
-    "kotlin-lsp@claude-plugins-official": false,
     "rust-analyzer-lsp@claude-plugins-official": true,
     "typescript-lsp@claude-plugins-official": true,
     "stripe@claude-plugins-official": false,
