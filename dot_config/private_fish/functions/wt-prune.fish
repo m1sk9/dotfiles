@@ -13,7 +13,7 @@ function wt-prune --description "upstream 削除済みブランチの worktree c
     # worktree 側と通常 checkout 側の両方から main repo (git common dir) を集める．
     # 旧 .claude/worktrees しか残っていないリポジトリも拾うため．
     set -l repos
-    for dir in ~/orca/workspaces/*/*/ ~/Repositories/github.com/*/*/
+    for dir in ~/Repositories/orca-worktree/*/*/ ~/Repositories/github.com/*/*/
         set -l common (git -C "$dir" rev-parse --path-format=absolute --git-common-dir 2>/dev/null)
         and set -a repos $common
     end

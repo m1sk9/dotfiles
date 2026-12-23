@@ -86,7 +86,7 @@ agent と skill は対になっているものがある．`fix-pr` スキルは 
 
 ## Orca
 
-エージェントと worktree の管理は [Orca](https://github.com/stablyai/orca) が担う（2026-12-23 に Herdr から移行．移行前の状態はタグ `backup-261223`）．worktree の置き場は Orca の既定の `~/orca/workspaces/<repo>/<name>` に揃えており，Claude Code の `WorktreeCreate` hook も同じ場所に作る．Orca 自体の設定はアプリ内の DB にあり，このリポジトリでは管理しない．
+エージェントと worktree の管理は [Orca](https://github.com/stablyai/orca) が担う（2026-12-23 に Herdr から移行．移行前の状態はタグ `backup-261223`）．worktree の置き場は Orca の Settings → General → Workspace Directory で設定した `~/Repositories/orca-worktree` 配下の `<repo>/<name>` で，Claude Code の `WorktreeCreate` hook と `wt-prune` も同じ場所を前提にしている．Orca 側の設定を変えたら両方を合わせること．Orca 自体の設定はアプリ内の DB にあり，このリポジトリでは管理しない．
 
 ## MCP サーバー設定
 
