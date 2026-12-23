@@ -1,6 +1,7 @@
 #!/usr/bin/env fish
 
 # MCP サーバー定義の source of truth は .chezmoitemplates/mcp-servers.json．
+# mcpServers は user scope，localMcpServers は $HOME からの相対パスで指すフォルダの local scope．
 #
 # Why not ファイルとして配置: user scope の MCP 定義先は ~/.claude.json のみで，
 # そこは numStartups や projects などの可変状態を含むため chezmoi の管理対象にできない．
@@ -16,9 +17,29 @@ if not command -q claude
     exit 0
 end
 
-{{ $servers := (includeTemplate "mcp-servers.json" . | fromJson).mcpServers -}}
-{{ range $name, $config := $servers }}
+{{ $source := includeTemplate "mcp-servers.json" . | fromJson -}}
+{{ range $name, $config := $source.mcpServers }}
 # Why not add-json のみ: 既存エントリがあると add-json が失敗するため，先に落とす
 claude mcp remove {{ $name }} --scope user >/dev/null 2>&1
 claude mcp add-json {{ $name }} '{{ $config | toJson }}' --scope user
+{{ end -}}
+
+{{ range $dir, $servers := $source.localMcpServers }}
+# Why not フォルダの有無を実行時の判定だけにしない: フォルダが後から作られたときに内容が変わり，次の apply で再実行される．
+# {{ $dir }}: {{ if stat (joinPath $.chezmoi.homeDir $dir) }}present{{ else }}absent{{ end }}
+if test -d "$HOME/{{ $dir }}"
+    builtin cd "$HOME/{{ $dir }}"
+{{- range $name, $config := $servers }}
+    claude mcp remove {{ $name }} --scope local >/dev/null 2>&1
+    # Why not 出力を残す: 失敗時のメッセージに Authorization の値が混ざりうる．
+    if claude mcp add-json {{ $name }} '{{ $config | toJson }}' --scope local >/dev/null 2>&1
+        claude mcp remove {{ $name }} --scope user >/dev/null 2>&1
+    else
+        echo "failed to add MCP server {{ $name }} to {{ $dir }}" >&2
+        exit 1
+    end
+{{- end }}
+else
+    echo "{{ $dir }} not found; skipping its MCP servers"
+end
 {{ end -}}

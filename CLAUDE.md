@@ -90,9 +90,11 @@ agent と skill は対になっているものがある．`fix-pr` スキルは 
 
 ## MCP サーバー設定
 
-user scope の MCP サーバー定義の source of truth は `.chezmoitemplates/mcp-servers.json` であり，`~/.claude.json` を直接編集・管理下には置いていない（`numStartups` や `projects` などの可変状態を含むため）．`run_onchange_configure-claude-mcp.fish.tmpl` がこの JSON を読み，`claude mcp remove` → `claude mcp add-json --scope user` で CLI 経由で注入する．MCP サーバーを追加・変更する際は `.chezmoitemplates/mcp-servers.json` を編集すること（詳細な理由は同スクリプト内の Why not コメントを参照）．
+MCP サーバー定義の source of truth は `.chezmoitemplates/mcp-servers.json` であり，`~/.claude.json` を直接編集・管理下には置いていない（`numStartups` や `projects` などの可変状態を含むため）．`run_onchange_configure-claude-mcp.fish.tmpl` がこの JSON を読み，`claude mcp remove` → `claude mcp add-json --scope user` で CLI 経由で注入する．MCP サーバーを追加・変更する際は `.chezmoitemplates/mcp-servers.json` を編集すること（詳細な理由は同スクリプト内の Why not コメントを参照）．
 
-ただしここに置いたものは全プロジェクトに載る．用途が限られる MCP・plugin は `dot_config/private_fish/functions/claude.fish` の `optional_local` 表に `<flag>:<kind>:<name>:<payload>` を足し，`claude --stripe` のように起動時フラグで local scope に投入する．ブラウザ操作は Orca のブラウザ機能を使うので，ブラウザ MCP は置かない．
+特定のフォルダだけに持たせる MCP は同じ JSON の `localMcpServers`（キーは `$HOME` からの相対パス）に書き，そのフォルダで `--scope local` に投入する．obsidian は Orca の bot の Octopus（`~/.orca/bots/octopus`）だけが持つ．フォルダが無いマシンでは飛ばし，後から作られたら次の apply で投入する．
+
+ただし `mcpServers`（user scope）に置いたものは全プロジェクトに載る．用途が限られる MCP・plugin は `dot_config/private_fish/functions/claude.fish` の `optional_local` 表に `<flag>:<kind>:<name>:<payload>` を足し，`claude --stripe` のように起動時フラグで local scope に投入する．ブラウザ操作は Orca のブラウザ機能を使うので，ブラウザ MCP は置かない．
 
 ## Claude Code のステータスライン
 
