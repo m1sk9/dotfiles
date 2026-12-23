@@ -6,7 +6,6 @@ if status is-interactive
     alias find='fd'
     alias grep='rg'
     alias c='claude'
-    alias h='herdr'
     alias cd='z'
 
     zoxide init fish | source

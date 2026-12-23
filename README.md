@@ -29,7 +29,7 @@ In order, the apply:
 
 1. decrypts the age key to `~/.config/chezmoi/key.txt`
 2. installs Homebrew (with the Command Line Tools), runs `brew bundle`, and installs Claude Code
-3. deploys the dotfiles and runs the setup scripts (Rust, MCP servers, herdr plugins, macOS defaults)
+3. deploys the dotfiles and runs the setup scripts (Rust, MCP servers, macOS defaults)
 4. imports the GPG public key and creates the YubiKey stubs
 5. switches the `~/dotfiles` remote to SSH
 6. makes fish the login shell, and removes the bootstrap copy of chezmoi in favour of the Homebrew one

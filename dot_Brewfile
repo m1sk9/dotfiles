@@ -1,4 +1,5 @@
 tap "m1sk9/tap", trusted: true
+tap "stablyai/orca", trusted: true
 
 brew "age"
 brew "bat"
@@ -21,12 +22,11 @@ brew "glab"
 brew "glow"
 brew "gnupg"
 brew "helix"
-brew "herdr"
 brew "himalaya"
 brew "lazygit"
 brew "llama.cpp"
 brew "lua-language-server"
-# Runs the macOS defaults script, the herdr-lazy sync and the Claude Code statusline
+# Runs the macOS defaults script and the Claude Code statusline
 brew "luajit"
 brew "mas"
 brew "mise"
@@ -72,3 +72,6 @@ cask "utm"
 cask "unity-hub"
 cask "vlc"
 cask "zed"
+
+# Why not `cask "orca"`: homebrew/cask has an unrelated app under the same name.
+cask "stablyai/orca/orca"

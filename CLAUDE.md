@@ -67,7 +67,7 @@ Dock・Finder・キーボードなどの `defaults` は `run_onchange_after_conf
 
 README の手順（`get.chezmoi.io` で `init` → Proton Pass の age 鍵をコピー → `apply`）で完結させる．その前提として:
 - `run_*_before_*` と `run_*_after_<数字>-*` の bootstrap スクリプトは **POSIX sh** で書く（fish はまだ入っていない／fish に依存させないため）．fish 前提の原則の例外はこれらだけ．
-- スクリプトの PATH は `.chezmoi.toml.tmpl` の `[scriptEnv]` で固定している．Homebrew 未導入のシェルから起動されても，before スクリプトが入れた fish / luajit / herdr / claude を後続スクリプトが見つけられるようにするため．新しく PATH に依存するツールの置き場所が増えたらここに足すこと．`.chezmoi.toml.tmpl` を変えたら `chezmoi init` で設定を再生成すること．
+- スクリプトの PATH は `.chezmoi.toml.tmpl` の `[scriptEnv]` で固定している．Homebrew 未導入のシェルから起動されても，before スクリプトが入れた fish / luajit / claude を後続スクリプトが見つけられるようにするため．新しく PATH に依存するツールの置き場所が増えたらここに足すこと．`.chezmoi.toml.tmpl` を変えたら `chezmoi init` で設定を再生成すること．
 - 一度しか成功しない前提を置けない処理（YubiKey が挿さっていないと終われない GPG の取り込みなど）は `run_once_` にせず，冪等な `run_after_` にして早期 return する（`run_once_` はスキップして exit 0 しても実行済みになる）．
 
 ## パッケージ管理
@@ -80,15 +80,19 @@ README の手順（`get.chezmoi.io` で `init` → Proton Pass の age 鍵をコ
 
 agent と skill は対になっているものがある．`fix-pr` スキルは `fix-pr-conflict` → `fix-pr-review` → `fix-pr-ci` の 3 エージェントを順に呼ぶ．片方を変更する際はもう片方との整合性を確認すること．
 
+### settings.json
+
+`~/.claude/settings.json` の source of truth は `.chezmoitemplates/claude-settings.json` である．Orca が同じファイルにエージェント状態通知の hook を直接書き込むため，`modify_private_settings.json.tmpl` が実ファイルから Orca の hook（`.orca/agent-hooks/` を呼ぶもの）だけを引き継ぎ，残りをこの JSON で上書きする．`/config` などで実ファイル側を変えても次の apply で戻るので，残したい変更は JSON に反映すること（`modify_` のため `chezmoi re-add` は使えない）．
+
+## Orca
+
+エージェントと worktree の管理は [Orca](https://github.com/stablyai/orca) が担う（2026-12-23 に Herdr から移行．移行前の状態はタグ `backup-261223`）．worktree の置き場は Orca の既定の `~/orca/workspaces/<repo>/<name>` に揃えており，Claude Code の `WorktreeCreate` hook も同じ場所に作る．Orca 自体の設定はアプリ内の DB にあり，このリポジトリでは管理しない．
+
 ## MCP サーバー設定
 
 user scope の MCP サーバー定義の source of truth は `.chezmoitemplates/mcp-servers.json` であり，`~/.claude.json` を直接編集・管理下には置いていない（`numStartups` や `projects` などの可変状態を含むため）．`run_onchange_configure-claude-mcp.fish.tmpl` がこの JSON を読み，`claude mcp remove` → `claude mcp add-json --scope user` で CLI 経由で注入する．MCP サーバーを追加・変更する際は `.chezmoitemplates/mcp-servers.json` を編集すること（詳細な理由は同スクリプト内の Why not コメントを参照）．
 
 ただしここに置いたものは全プロジェクトに載る．用途が限られる MCP・plugin は `dot_config/private_fish/functions/claude.fish` の `optional_local` 表に `<flag>:<kind>:<name>:<payload>` を足し，`claude --stripe` のように起動時フラグで local scope に投入する．ブラウザ MCP (`browser`) は user scope の chrome-devtools-mcp（ローカル Chrome Dev）だけを置き，別の接続先を足す場合も同じ名前で local scope に入れて隠すこと（別名にすると同じ chrome-devtools-mcp が 2 つ起動する）．
-
-## 依存バージョンの自動更新（Renovate）
-
-`.github/renovate.json` は herdr-lazy の `plugins.list`（`owner/repo@vX.Y.Z`）を正規表現で検出するカスタムマネージャーを持つ．herdr のプラグインを追加・更新する際はこの書式に従うことで Renovate の自動 PR 対象にできる．
 
 ## Claude Code のステータスライン
 
