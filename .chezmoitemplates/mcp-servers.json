@@ -1,14 +1,5 @@
 {
   "mcpServers": {
-    "browser": {
-      "type": "stdio",
-      "command": "bunx",
-      "args": [
-        "--bun",
-        "chrome-devtools-mcp",
-        "--channel=dev"
-      ]
-    },
     "obsidian": {
       "type": "http",
       "url": "http://127.0.0.1:27123/mcp/",

@@ -1,6 +1,5 @@
-# Why not 全部 user scope に置く: stripe plugin は skill を常時 ~1.5k tok 積み，
-# ブラウザは要るプロジェクトが限られるので，フラグを付けた起動でそのプロジェクト
-# (local scope) にだけ入れる．
+# Why not 全部 user scope に置く: stripe plugin は skill を常時 ~1.5k tok 積むので，
+# フラグを付けた起動でそのプロジェクト (local scope) にだけ入れる．
 #
 # Why not 起動のたびに入れ直す: local scope の定義はプロジェクト側
 # (~/.claude.json / .claude/settings.local.json) に残るので，二度目以降は素の
@@ -28,7 +27,7 @@ function claude
         set -e argv[$i[1]]
 
         # Why not 事前に入っているか調べる: `mcp get` は user scope の同名も拾うので，
-        # browser を local に入れる場面で「既にある」と誤判定して投入を飛ばす．
+        # 同名を local で上書きする場面で「既にある」と誤判定して投入を飛ばす．
         # どちらの投入コマンドも二重投入なら stderr に出して exit 1 するだけなので，
         # それを捨てて投入側に判定を任せる．初回だけ stdout に結果が出る．
         switch $spec[2]

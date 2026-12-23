@@ -1,4 +1,4 @@
-# Why not node を未設定のまま: bunx が chrome-devtools-mcp などの node 製 CLI を shebang 経由で
+# Why not node を未設定のまま: bunx が node 製 CLI を shebang 経由で
 # 起動するとき，shim が解決できる global の node が要る．未設定だと
 # `mise ERROR No version is set for shim: node` で即終了する．
 # Why not latest: 奇数世代の Current に上がらないよう，LTS だけを追従する．

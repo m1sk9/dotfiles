@@ -6,9 +6,6 @@
 # そこは numStartups や projects などの可変状態を含むため chezmoi の管理対象にできない．
 # CLI 経由で注入すれば状態ファイルには触らず定義だけを単一の source に保てる．
 #
-# Why not .mcp.json: project scope はそのリポジトリでしか読まれず，全プロジェクトで
-# 使いたい browser (Chrome) には届かない．
-#
 # Why not obsidian の token を平文で持つ: Authorization ヘッダーは age で暗号化した
 # .obsidian-token.age をテンプレート内で decrypt して埋める．ドット始まりのソース
 # ファイルは chezmoi が展開対象から外すので $HOME に平文は落ちない．run_onchange が
