@@ -86,7 +86,7 @@ agent と skill は対になっているものがある．`fix-pr` スキルは 
 
 ## Orca
 
-エージェントと worktree の管理は [Orca](https://github.com/stablyai/orca) が担う（2026-12-23 に Herdr から移行．移行前の状態はタグ `backup-261223`）．worktree の置き場は Orca の Settings → General → Workspace Directory で設定した `~/Repositories/orca-worktree` 配下の `<repo>/<name>` で，Claude Code の `WorktreeCreate` hook と `wt-prune` も同じ場所を前提にしている．Orca 側の設定を変えたら両方を合わせること．Orca 自体の設定はアプリ内の DB にあり，このリポジトリでは管理しない．
+エージェントと worktree の管理は [Orca](https://github.com/stablyai/orca) が担う（2026-12-23 に Herdr から移行．移行前の状態はタグ `backup-261223`）．worktree の置き場はリポジトリの場所で分かれる．`~/Repositories/github.com/<owner>/<repo>` のリポジトリは，Orca のリポジトリごとの設定 `worktreeBasePath`（`../.worktrees`）により `~/Repositories/github.com/<owner>/.worktrees/<repo>/<name>`，それ以外（`~/dotfiles` など）は Orca の Settings → General → Workspace Directory で設定した `~/Repositories/orca-worktree/<repo>/<name>` になる．Orca にリポジトリを追加したら `orca project setup-update --setup <id> --worktree-base-path ../.worktrees` が必要で，忘れると従来の場所にできる．Claude Code の `WorktreeCreate` hook は同じ振り分けをし，`wt-prune` は各リポジトリの `git worktree list` から両方を拾う．Orca 側の設定を変えたらこれらも合わせること．Orca 自体の設定はアプリ内の DB にあり，このリポジトリでは管理しない．
 
 ## MCP サーバー設定
 
