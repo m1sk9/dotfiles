@@ -35,6 +35,7 @@ brew "pinentry-mac"
 brew "proton-pass-cli"
 brew "ykman"
 brew "ripgrep"
+brew "rclone"
 brew "usage"
 brew "zoxide"
 
