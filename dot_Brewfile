@@ -27,7 +27,6 @@ brew "pinentry-mac"
 brew "proton-pass-cli"
 brew "ripgrep"
 brew "rclone"
-brew "usage"
 brew "zoxide"
 
 brew "m1sk9/tap/trier"
