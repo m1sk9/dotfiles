@@ -1,10 +1,7 @@
 if status is-interactive
     alias lg='lazygit'
-    alias cat='bat'
     alias ls='eza'
     alias l='eza -abghHliS'
-    alias find='fd'
-    alias grep='rg'
     alias c='claude'
     alias cd='z'
 

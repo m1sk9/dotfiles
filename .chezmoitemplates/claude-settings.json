@@ -8,7 +8,6 @@
   "permissions": {
     "allow": [
       "Bash(ag:*)",
-      "Bash(bat:*)",
       "Bash(biome:*)",
       "Bash(brew --cellar:*)",
       "Bash(brew --prefix:*)",
@@ -30,7 +29,6 @@
       "Bash(docker:*)",
       "Bash(echo:*)",
       "Bash(eslint:*)",
-      "Bash(fd:*)",
       "Bash(find:*)",
       "Bash(fzf:*)",
       "Bash(gh:*)",
