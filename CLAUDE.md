@@ -41,7 +41,7 @@ Edit/Write でソースファイルを変更したら，`chezmoi diff` で差分
 - 暗号化方式は **age**．`encrypted_*.age` ファイルは復号鍵 `~/.config/chezmoi/key.txt` が無いと扱えない．復号鍵そのものはパスフレーズで暗号化した `.chezmoi-key.age` として Proton Pass に保管し（公開リポジトリなのでコミットしない．`.gitignore` 済み），新しいマシンでは手でソースディレクトリに置く．鍵が無いマシンでは `run_onchange_before_00-decrypt-age-key.sh.tmpl` が apply の最初に復号する（パスフレーズ入力を求められる）．
 - 鍵は耐量子のハイブリッド鍵（`age1pq1...`，2026-12-06 移行）．chezmoi 内蔵の age はこの鍵で復号できるが暗号化はできない（`malformed recipient`）ため，`chezmoi encrypt` / `chezmoi add --encrypt` には Homebrew の age（≥ 1.4）が必要．
 - `dot_awseal/encrypted_config.json.age` は [awseal](https://github.com/s6n-jp) の設定．**復号後の平文を誤って平文ファイルとしてコミットしないこと．**
-- `$HOME` に平文を落としたくない秘密は `encrypted_*` ではなく，ドット始まりのソースファイル（例: `.obsidian-token.age`）に置き，テンプレート内で ``{{ joinPath .chezmoi.sourceDir `<file>` | include | decrypt }}`` として使う．ドット始まりは chezmoi が展開対象から外すため，復号値はレンダリング結果にしか現れない．
+- `$HOME` に平文を落としたくない秘密は `encrypted_*` ではなく，ドット始まりのソースファイルに置き，テンプレート内で ``{{ joinPath .chezmoi.sourceDir `<file>` | include | decrypt }}`` として使う．ドット始まりは chezmoi が展開対象から外すため，復号値はレンダリング結果にしか現れない．
 
 ## Helix（dot_config/helix/）
 
@@ -91,8 +91,6 @@ agent と skill は対になっているものがある．`fix-pr` スキルは 
 ## MCP サーバー設定
 
 MCP サーバー定義の source of truth は `.chezmoitemplates/mcp-servers.json` であり，`~/.claude.json` を直接編集・管理下には置いていない（`numStartups` や `projects` などの可変状態を含むため）．`run_onchange_configure-claude-mcp.fish.tmpl` がこの JSON を読み，`claude mcp remove` → `claude mcp add-json --scope user` で CLI 経由で注入する．MCP サーバーを追加・変更する際は `.chezmoitemplates/mcp-servers.json` を編集すること（詳細な理由は同スクリプト内の Why not コメントを参照）．
-
-特定のフォルダだけに持たせる MCP は同じ JSON の `localMcpServers`（キーは `$HOME` からの相対パス）に書き，そのフォルダで `--scope local` に投入する．obsidian は Orca の bot の Octopus（`~/.orca/bots/octopus`）だけが持つ．フォルダが無いマシンでは飛ばし，後から作られたら次の apply で投入する．
 
 ただし `mcpServers`（user scope）に置いたものは全プロジェクトに載る．用途が限られる MCP・plugin は `dot_config/private_fish/functions/claude.fish` の `optional_local` 表に `<flag>:<kind>:<name>:<payload>` を足し，`claude --stripe` のように起動時フラグで local scope に投入する．ブラウザ操作は Orca のブラウザ機能を使うので，ブラウザ MCP は置かない．
 

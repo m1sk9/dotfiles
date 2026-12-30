@@ -107,7 +107,6 @@ fish の対話シェルでは `cat`→`bat`，`ls`→`eza`，`find`→`fd`，`gr
 
 - Vault のパスは `/Users/m1sk9/Documents/Personal`．
 - 読み込み操作は ripgrep を使うこと（トークンを無駄にしないため）．
-- 書き込み操作は Orca の bot の Octopus だけが MCP で行う．MCP が無いセッションでは Vault に書き込まず，Octopus への依頼が必要なことを伝えること．
 - 扱い方は Vault ルート直下の `AGENTS.md` に従うこと．
 
 ## モデルの使い分け
