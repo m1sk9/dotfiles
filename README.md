@@ -29,7 +29,7 @@ In order, the apply:
 
 1. decrypts the age key to `~/.config/chezmoi/key.txt`
 2. installs Homebrew (with the Command Line Tools), runs `brew bundle`, and installs Claude Code
-3. deploys the dotfiles and runs the setup scripts (Rust, MCP servers, macOS defaults)
+3. deploys the dotfiles and runs the setup scripts (Rust)
 4. imports the GPG public key and creates the YubiKey stubs
 5. switches the `~/dotfiles` remote to SSH
 6. makes fish the login shell, and removes the bootstrap copy of chezmoi in favour of the Homebrew one
@@ -38,10 +38,9 @@ If the YubiKey or the App Store sign-in was missing, fix it and run `chezmoi app
 
 ### After it finishes
 
-1. Open Hammerspoon and grant it Accessibility access.
-2. Run `claude` and log in.
-3. Open a new terminal (fish starts as the login shell).
-4. Enter the YubiKey PIN on the first `git pull` / `git push`.
+1. Run `claude` and log in.
+2. Open a new terminal (fish starts as the login shell).
+3. Enter the YubiKey PIN on the first `git pull` / `git push`.
 
 ## Editing encrypted files
 

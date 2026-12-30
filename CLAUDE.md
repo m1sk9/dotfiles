@@ -47,14 +47,6 @@ Edit/Write でソースファイルを変更したら，`chezmoi diff` で差分
 
 エディタは Helix．開発環境（LSP 等）としては使わず，Vim の代替として使える程度の設定（行番号・mouse・空白の可視化・テーマ）だけを置いている．開発用途は Zed が担うので，`lsp.enable = false` を外さないこと．Neovim は 2026-10-30 に廃止した（`EDITOR` / chezmoi の `[edit]` / git の `core.editor` はすべて `hx`）．
 
-## Hammerspoon（dot_hammerspoon/）
-
-ウィンドウ管理は Hammerspoon（`~/.hammerspoon/init.lua`）が担う（2026-10-02 に Rectangle から移行）．ショートカットは Rectangle 時代の割り当てを引き継いでいる．`init.lua` は `hs.pathwatcher` で監視しているので，`chezmoi apply` するだけで自動リロードされる．
-
-## macOS のシステム設定
-
-Dock・Finder・キーボードなどの `defaults` は `run_onchange_after_configure-macos-defaults.lua`（LuaJIT）の `settings` 表で管理する．項目の追加はドメインとキーを表に足すだけで，値の Lua 型から `-bool` / `-int` / `-float` / `-string` が決まる．現在値と異なる項目だけを書き込み，変更があったドメインに対応するプロセス（Dock / Finder など）だけを再起動する．GUI で設定を変えたら表にも反映すること（表と食い違うと次に表を変更して apply したときに巻き戻る）．
-
 ## シェル環境
 
 ログインシェルは **fish**（`dot_config/private_fish/config.fish`）．スクリプトを書く際の前提:
@@ -67,7 +59,7 @@ Dock・Finder・キーボードなどの `defaults` は `run_onchange_after_conf
 
 README の手順（`get.chezmoi.io` で `init` → Proton Pass の age 鍵をコピー → `apply`）で完結させる．その前提として:
 - `run_*_before_*` と `run_*_after_<数字>-*` の bootstrap スクリプトは **POSIX sh** で書く（fish はまだ入っていない／fish に依存させないため）．fish 前提の原則の例外はこれらだけ．
-- スクリプトの PATH は `.chezmoi.toml.tmpl` の `[scriptEnv]` で固定している．Homebrew 未導入のシェルから起動されても，before スクリプトが入れた fish / luajit / claude を後続スクリプトが見つけられるようにするため．新しく PATH に依存するツールの置き場所が増えたらここに足すこと．`.chezmoi.toml.tmpl` を変えたら `chezmoi init` で設定を再生成すること．
+- スクリプトの PATH は `.chezmoi.toml.tmpl` の `[scriptEnv]` で固定している．Homebrew 未導入のシェルから起動されても，before スクリプトが入れた fish / claude を後続スクリプトが見つけられるようにするため．新しく PATH に依存するツールの置き場所が増えたらここに足すこと．`.chezmoi.toml.tmpl` を変えたら `chezmoi init` で設定を再生成すること．
 - 一度しか成功しない前提を置けない処理（YubiKey が挿さっていないと終われない GPG の取り込みなど）は `run_once_` にせず，冪等な `run_after_` にして早期 return する（`run_once_` はスキップして exit 0 しても実行済みになる）．
 
 ## パッケージ管理
@@ -78,8 +70,6 @@ README の手順（`get.chezmoi.io` で `init` → Proton Pass の age 鍵をコ
 
 `~/.claude` 配下の設定そのものをこのリポジトリで管理している．`private_dot_claude/CLAUDE.md` はユーザーのグローバル指示であって，このファイルとは別物である（プロジェクト固有の記述を書くと全プロジェクトに漏れる）．
 
-agent と skill は対になっているものがある．`fix-pr` スキルは `fix-pr-conflict` → `fix-pr-review` → `fix-pr-ci` の 3 エージェントを順に呼ぶ．片方を変更する際はもう片方との整合性を確認すること．
-
 ### settings.json
 
 `~/.claude/settings.json` の source of truth は `.chezmoitemplates/claude-settings.json` である．Orca が同じファイルにエージェント状態通知の hook を直接書き込むため，`modify_private_settings.json.tmpl` が実ファイルから Orca の hook（`.orca/agent-hooks/` を呼ぶもの）だけを引き継ぎ，残りをこの JSON で上書きする．`/config` などで実ファイル側を変えても次の apply で戻るので，残したい変更は JSON に反映すること（`modify_` のため `chezmoi re-add` は使えない）．
@@ -87,13 +77,3 @@ agent と skill は対になっているものがある．`fix-pr` スキルは 
 ## Orca
 
 エージェントと worktree の管理は [Orca](https://github.com/stablyai/orca) が担う（2026-12-23 に Herdr から移行．移行前の状態はタグ `backup-261223`）．worktree の置き場はリポジトリの場所で分かれる．`~/Repositories/github.com/<owner>/<repo>` のリポジトリは，Orca のリポジトリごとの設定 `worktreeBasePath`（`../.worktrees`）により `~/Repositories/github.com/<owner>/.worktrees/<repo>/<name>`，それ以外（`~/dotfiles` など）は Orca の Settings → General → Workspace Directory で設定した `~/Repositories/orca-worktree/<repo>/<name>` になる．Orca にリポジトリを追加したら `orca project setup-update --setup <id> --worktree-base-path ../.worktrees` が必要で，忘れると従来の場所にできる．Claude Code の `WorktreeCreate` hook は同じ振り分けをし，`wt-prune` は各リポジトリの `git worktree list` から両方を拾う．Orca 側の設定を変えたらこれらも合わせること．Orca 自体の設定はアプリ内の DB にあり，このリポジトリでは管理しない．
-
-## MCP サーバー設定
-
-MCP サーバー定義の source of truth は `.chezmoitemplates/mcp-servers.json` であり，`~/.claude.json` を直接編集・管理下には置いていない（`numStartups` や `projects` などの可変状態を含むため）．`run_onchange_configure-claude-mcp.fish.tmpl` がこの JSON を読み，`claude mcp remove` → `claude mcp add-json --scope user` で CLI 経由で注入する．MCP サーバーを追加・変更する際は `.chezmoitemplates/mcp-servers.json` を編集すること（詳細な理由は同スクリプト内の Why not コメントを参照）．
-
-ただし `mcpServers`（user scope）に置いたものは全プロジェクトに載る．用途が限られる MCP・plugin は `dot_config/private_fish/functions/claude.fish` の `optional_local` 表に `<flag>:<kind>:<name>:<payload>` を足し，`claude --stripe` のように起動時フラグで local scope に投入する．ブラウザ操作は Orca のブラウザ機能を使うので，ブラウザ MCP は置かない．
-
-## Claude Code のステータスライン
-
-`private_dot_claude/statusline/` は `statusLine` から `luajit ~/.claude/statusline/statusline.lua` で呼ぶ自作の 1 行．Claude Code が stdin に渡す JSON を自前の `json.lua` で読み，`render.lua` が整形する．git は `branch --show-current` しか叩かない（`git status` は大きなリポジトリで描画のたびに CPU を食うため入れない）．テストは `luajit private_dot_claude/statusline/.tests/run.lua`（ドット始まりなので展開されない）．
