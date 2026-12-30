@@ -11,10 +11,10 @@ if set -q _flag_help
     exit 0
 end
 
-# Why not repeat update / upgrade / cleanup here: brew-autoupdate.sh (the weekly
-# LaunchAgent) already runs them; calling it keeps one definition and shares its lock,
-# so a manual sync and the weekly run cannot overlap.
-~/.local/bin/brew-autoupdate.sh
+brew update
+brew upgrade --formula
+brew upgrade --cask
+brew cleanup
 brew bundle --file ~/.Brewfile
 
 # Why not uninstall by default: packages are sometimes installed without a Brewfile entry,
