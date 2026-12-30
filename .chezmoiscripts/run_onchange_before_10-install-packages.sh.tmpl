@@ -16,10 +16,9 @@ if [ ! -x /opt/homebrew/bin/brew ]; then
   NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 fi
 
-# Why not stop on failure: mas entries fail until the App Store is signed in, and
-# aborting would leave every later script unapplied.
+# Why not stop on failure: one broken entry would leave every later script unapplied.
 /opt/homebrew/bin/brew bundle --no-upgrade --file "{{ .chezmoi.sourceDir }}/dot_Brewfile" ||
-  echo "brew bundle reported failures; rerun it after signing in to the App Store" >&2
+  echo "brew bundle reported failures; fix them and rerun brew bundle" >&2
 
 if [ ! -x "{{ .chezmoi.homeDir }}/.local/bin/claude" ]; then
   curl -fsSL https://claude.ai/install.sh | bash

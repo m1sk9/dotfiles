@@ -8,9 +8,8 @@ Supports macOS and can be set up using [chezmoi](https://github.com/twpayne/chez
 
 ### Before you start
 
-1. Sign in to the App Store (the Brewfile installs App Store apps with `mas`, which cannot sign in by itself).
-2. Insert the YubiKey.
-3. Download the passphrase-protected age key (`.chezmoi-key.age`) from Proton Pass. It is kept out of this public repository.
+1. Insert the YubiKey.
+2. Download the passphrase-protected age key (`.chezmoi-key.age`) from Proton Pass. It is kept out of this public repository.
 
 ### Run
 
@@ -34,7 +33,7 @@ In order, the apply:
 5. switches the `~/dotfiles` remote to SSH
 6. makes fish the login shell, and removes the bootstrap copy of chezmoi in favour of the Homebrew one
 
-If the YubiKey or the App Store sign-in was missing, fix it and run `chezmoi apply` again.
+If the YubiKey was missing, insert it and run `chezmoi apply` again.
 
 ### After it finishes
 
