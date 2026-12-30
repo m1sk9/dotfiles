@@ -18,7 +18,7 @@ customCommands:
   - key: "u"
     context: "files"
     description: "Stash unstaged files"
-    command: "git stash save --include-untracked"
+    command: "git stash push --include-untracked"
   - key: "r"
     context: "status"
     description: "Add remote url"
