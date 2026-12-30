@@ -2,5 +2,3 @@ LICENSE
 README.md
 CLAUDE.md
 key.txt
-# Why not deploy: eval cases for skill development only.
-.claude/skills/*/evals
