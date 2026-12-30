@@ -185,10 +185,6 @@
       }
     ]
   },
-  "statusLine": {
-    "type": "command",
-    "command": "luajit ~/.claude/statusline/statusline.lua"
-  },
   "enabledPlugins": {
     "rust-analyzer-lsp@claude-plugins-official": true,
     "typescript-lsp@claude-plugins-official": true,
