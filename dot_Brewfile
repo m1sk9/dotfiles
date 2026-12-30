@@ -22,7 +22,6 @@ brew "gnupg"
 brew "helix"
 brew "himalaya"
 brew "lazygit"
-brew "llama.cpp"
 brew "lua-language-server"
 # Runs the macOS defaults script and the Claude Code statusline
 brew "luajit"
