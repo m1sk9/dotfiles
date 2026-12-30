@@ -21,7 +21,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `dot_foo` → `~/.foo`（`dot_config/` → `~/.config/`）
 - `private_foo` → 権限 `0600` で展開（`private_dot_claude/` → `~/.claude/`）
 - `executable_foo` → 実行ビットを付与して展開（`dot_local/bin/executable_brew-sync.fish`）
-- `encrypted_foo.age` → age で復号して展開（`dot_awseal/encrypted_config.json.age`）
+- `encrypted_foo.age` → age で復号して展開（`dot_config/trier/encrypted_config.toml.age`）
 - `*.tmpl` → Go テンプレートとして評価してから展開
 - `run_once_*` → `chezmoi apply` 時に一度だけ実行されるスクリプト
 - `run_*` スクリプトはすべて `.chezmoiscripts/` に置く（ここに置くと `$HOME` 側にディレクトリが作られない）．移動すると `run_onchange_` は次の apply で一度だけ再実行される（実行済み状態がパスで記録されるため．`run_once_` は内容のハッシュで記録されるので再実行されない）．
@@ -40,8 +40,7 @@ Edit/Write でソースファイルを変更したら，`chezmoi diff` で差分
 
 - 暗号化方式は **age**．`encrypted_*.age` ファイルは復号鍵 `~/.config/chezmoi/key.txt` が無いと扱えない．復号鍵そのものはパスフレーズで暗号化した `.chezmoi-key.age` として Proton Pass に保管し（公開リポジトリなのでコミットしない．`.gitignore` 済み），新しいマシンでは手でソースディレクトリに置く．鍵が無いマシンでは `run_onchange_before_00-decrypt-age-key.sh.tmpl` が apply の最初に復号する（パスフレーズ入力を求められる）．
 - 鍵は耐量子のハイブリッド鍵（`age1pq1...`，2026-12-06 移行）．chezmoi 内蔵の age はこの鍵で復号できるが暗号化はできない（`malformed recipient`）ため，`chezmoi encrypt` / `chezmoi add --encrypt` には Homebrew の age（≥ 1.4）が必要．
-- `dot_awseal/encrypted_config.json.age` は [awseal](https://github.com/s6n-jp) の設定．**復号後の平文を誤って平文ファイルとしてコミットしないこと．**
-- `$HOME` に平文を落としたくない秘密は `encrypted_*` ではなく，ドット始まりのソースファイルに置き，テンプレート内で ``{{ joinPath .chezmoi.sourceDir `<file>` | include | decrypt }}`` として使う．ドット始まりは chezmoi が展開対象から外すため，復号値はレンダリング結果にしか現れない．
+- `dot_config/trier/encrypted_config.toml.age` は trier の設定．**復号後の平文を誤って平文ファイルとしてコミットしないこと．**
 
 ## Helix（dot_config/helix/）
 
