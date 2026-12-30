@@ -1,8 +1,6 @@
 if status is-interactive
     alias lg='lazygit'
     alias ls='eza'
-    alias l='eza -abghHliS'
-    alias c='claude'
     alias cd='z'
 
     zoxide init fish | source
