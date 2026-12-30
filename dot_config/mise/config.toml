@@ -1,10 +1,5 @@
-# Why not node を未設定のまま: bunx が node 製 CLI を shebang 経由で
-# 起動するとき，shim が解決できる global の node が要る．未設定だと
-# `mise ERROR No version is set for shim: node` で即終了する．
-# Why not latest: 奇数世代の Current に上がらないよう，LTS だけを追従する．
 [tools]
 bun = "latest"
-node = "lts"
 
 # Why not 自動インストールを残す: 未導入のツールを shim 実行・cd・command-not-found の
 # どれでも黙って取得して実行してしまう．npm / pnpm を含むパッケージの取得が
@@ -14,9 +9,8 @@ auto_install = false
 exec_auto_install = false
 not_found_auto_install = false
 
-# Why not node 同梱の npm / npx / corepack を残す: node は bunx の shebang 解決のためだけに置いている．
-# 同梱のパッケージマネージャーが PATH にあると，意図せず npm レジストリからの取得と
-# install script の実行が起こりうる．
+# Why not node 同梱の npm / npx / corepack を残す: 同梱のパッケージマネージャーが PATH にあると，
+# 意図せず npm レジストリからの取得と install script の実行が起こりうる．
 # Why not tool 単位の postinstall: global の [tools] に付けた postinstall は，プロジェクトの mise.toml が
 # 別バージョンの node を入れたときに効く保証がない．install のたびに走る hook で，導入済みの node すべてから消す．
 [hooks]
